@@ -1,0 +1,16 @@
+{
+  "label" : "MoPippi",
+  "preview_path" : null,
+  "screenshot_path" : null,
+  "enable_domain_stylesheets" : false,
+  "is_available_for_new_content" : true,
+  "author" : {
+    "name" : "Chris Chapin",
+    "email" : "cchapin@outlook.com"
+  },
+  "default_template": "MoPippi/templates/home.html",
+  "templates": [
+    "MoPippi/templates/home.html"
+  ],
+  "hide_all_default_modules" : false
+}

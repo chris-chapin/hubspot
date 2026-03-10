@@ -1,0 +1,12 @@
+{
+  "global" : false,
+  "content_types" : [ "LANDING_PAGE", "SITE_PAGE", "BLOG_LISTING", "BLOG_POST" ],
+  "master_language" : "en",
+  "inline_help_text" : "Add links to your social media profiles. Drag and drop to re-order. Icons will be auto-populated based on URL, but they can be overridden.",
+  "categories" : [ "social" ],
+  "host_template_types" : [ "PAGE", "BLOG_LISTING", "BLOG_POST" ],
+  "module_id" : 375277808868,
+  "label" : "Social follow",
+  "icon" : "../../../mV0_d-web-default-modules_hubspot/img/icon/follow-me-module-icon.svg",
+  "is_available_for_new_content" : true
+}

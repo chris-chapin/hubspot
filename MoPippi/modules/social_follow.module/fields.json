@@ -1,0 +1,491 @@
+[ {
+  "id" : "group_social_links",
+  "name" : "group_social_links",
+  "label" : "Social links",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : 4
+  },
+  "children" : [ {
+    "id" : "group_social_links.link",
+    "name" : "link",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "EMAIL_ADDRESS" ],
+    "type" : "url",
+    "display_width" : null,
+    "default" : {
+      "type" : "EXTERNAL",
+      "content_id" : null,
+      "href" : "",
+      "href_with_scheme" : ""
+    }
+  }, {
+    "id" : "group_social_links.open_in_new_window",
+    "name" : "open_in_new_window",
+    "label" : "Open link in new window",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "display_width" : null,
+    "default" : true
+  }, {
+    "id" : "group_social_links.is_podcast",
+    "name" : "is_podcast",
+    "label" : "This link is a podcast",
+    "inline_help_text" : "Check this box to display a &ldquo;podcast&rdquo; icon instead of a default or custom icon.",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "display_width" : null,
+    "default" : false
+  }, {
+    "id" : "group_social_links.customize_alt_text",
+    "name" : "customize_alt_text",
+    "label" : "Customize alt-text",
+    "inline_help_text" : "Alt-text is auto-populated, but can be overridden here.",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "display_width" : null,
+    "default" : false
+  }, {
+    "id" : "group_social_links.aria_label",
+    "name" : "aria_label",
+    "label" : "Aria label",
+    "help_text" : "A description of what this icon represents e.g. (Follow us on Facebook). This is used by screen readers to describe the icon to users who are visually impaired.",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : "group_social_links.customize_alt_text",
+      "controlling_field_path" : null,
+      "controlling_value_regex" : "true",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null
+  }, {
+    "id" : "group_social_links.customize_icon",
+    "name" : "customize_icon",
+    "label" : "Customize icon",
+    "inline_help_text" : "Icons are auto-populated, but can be overridden here.",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : "group_social_links.is_podcast",
+      "controlling_field_path" : null,
+      "controlling_value_regex" : "false",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "display" : "checkbox",
+    "type" : "boolean",
+    "display_width" : null,
+    "default" : false
+  }, {
+    "id" : "group_social_links.custom_icon",
+    "name" : "custom_icon",
+    "label" : "Custom icon",
+    "required" : false,
+    "locked" : false,
+    "visibility_rules" : "ADVANCED",
+    "advanced_visibility" : {
+      "boolean_operator" : "AND",
+      "criteria" : [ {
+        "controlling_field" : null,
+        "controlling_field_path" : "group_social_links.customize_icon",
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      }, {
+        "controlling_field" : null,
+        "controlling_field_path" : "group_social_links.is_podcast",
+        "controlling_value_regex" : "false",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      } ],
+      "children" : [ ]
+    },
+    "icon_set" : "fontawesome-6.4.2",
+    "type" : "icon",
+    "display_width" : null,
+    "default" : {
+      "name" : null,
+      "unicode" : null,
+      "type" : "REGULAR"
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "link" : {
+      "href" : "https://www.facebook.com"
+    },
+    "open_in_new_window" : true,
+    "aria_label" : "Follow us on Facebook"
+  }, {
+    "link" : {
+      "href" : "https://www.twitter.com"
+    },
+    "open_in_new_window" : true,
+    "aria_label" : "Follow us on Twitter"
+  }, {
+    "link" : {
+      "href" : "https://www.instagram.com"
+    },
+    "open_in_new_window" : true,
+    "aria_label" : "Follow us on Instagram"
+  }, {
+    "link" : {
+      "href" : "https://podcasts.apple.com"
+    },
+    "open_in_new_window" : true,
+    "is_podcast" : true,
+    "aria_label" : "Listen to our Podcasts"
+  }, {
+    "link" : {
+      "href" : "email@email.com",
+      "type" : "EMAIL_ADDRESS"
+    },
+    "open_in_new_window" : true,
+    "aria_label" : "Email us"
+  } ]
+}, {
+  "id" : "default_text",
+  "name" : "default_text",
+  "label" : "Default text",
+  "required" : false,
+  "locked" : true,
+  "children" : [ {
+    "id" : "default_text.facebook_link_aria_label",
+    "name" : "facebook_link_aria_label",
+    "label" : "Facebook link aria label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Follow us on Facebook"
+  }, {
+    "id" : "default_text.twitter_link_aria_label",
+    "name" : "twitter_link_aria_label",
+    "label" : "X link aria label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Follow us on X"
+  }, {
+    "id" : "default_text.youtube_link_aria_label",
+    "name" : "youtube_link_aria_label",
+    "label" : "YouTube link aria label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Subscribe to us on YouTube"
+  }, {
+    "id" : "default_text.linkedin_link_aria_label",
+    "name" : "linkedin_link_aria_label",
+    "label" : "LinkedIn link aria label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Follow us on LinkedIn"
+  }, {
+    "id" : "default_text.instagram_link_aria_label",
+    "name" : "instagram_link_aria_label",
+    "label" : "Instagram link aria label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Follow us on Instagram"
+  }, {
+    "id" : "default_text.pinterest_link_aria_label",
+    "name" : "pinterest_link_aria_label",
+    "label" : "Pinterest link aria label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Follow us on Pinterest"
+  }, {
+    "id" : "default_text.website_link_aria_label",
+    "name" : "website_link_aria_label",
+    "label" : "Website link aria label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Visit our website"
+  }, {
+    "id" : "default_text.spotify_link_aria_label",
+    "name" : "spotify_link_aria_label",
+    "label" : "Spotify link aria label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Listen to us on Spotify"
+  }, {
+    "id" : "default_text.yelp_link_aria_label",
+    "name" : "yelp_link_aria_label",
+    "label" : "Yelp link aria label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Read our reviews on Yelp"
+  }, {
+    "id" : "default_text.soundcloud_link_aria_label",
+    "name" : "soundcloud_link_aria_label",
+    "label" : "SoundCloud link aria label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Listen to us on SoundCloud"
+  }, {
+    "id" : "default_text.tiktok_link_aria_label",
+    "name" : "tiktok_link_aria_label",
+    "label" : "TikTok link aria label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Follow us on TikTok"
+  }, {
+    "id" : "default_text.github_link_aria_label",
+    "name" : "github_link_aria_label",
+    "label" : "GitHub link aria label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Follow us on GitHub"
+  }, {
+    "id" : "default_text.podcast_link_aria_label",
+    "name" : "podcast_link_aria_label",
+    "label" : "Podcast link aria label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Listen to our Podcast"
+  }, {
+    "id" : "default_text.email_link_aria_label",
+    "name" : "email_link_aria_label",
+    "label" : "Email link aria label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Email us"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.group_icon",
+    "name" : "group_icon",
+    "label" : "Icon",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.group_icon.icon_size",
+      "name" : "icon_size",
+      "label" : "Size",
+      "required" : true,
+      "locked" : false,
+      "display" : "buttons",
+      "choices" : [ [ "size-small", "small" ], [ "size-regular", "medium" ], [ "size-large", "large" ] ],
+      "multiple" : false,
+      "reordering_enabled" : true,
+      "preset" : "social_icon_size",
+      "type" : "choice",
+      "display_width" : null,
+      "default" : "size-regular"
+    }, {
+      "id" : "styles.group_icon.color",
+      "name" : "color",
+      "label" : "Color",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : null,
+        "controlling_value_regex" : null,
+        "property" : null,
+        "operator" : null,
+        "access" : null,
+        "hidden_subfields" : {
+          "opacity" : true
+        }
+      },
+      "type" : "color",
+      "display_width" : null,
+      "default" : {
+        "color" : "#000000"
+      }
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "display_width" : null
+  }, {
+    "id" : "styles.group_background",
+    "name" : "group_background",
+    "label" : "Background",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.group_background.shape",
+      "name" : "shape",
+      "label" : "Shape",
+      "required" : true,
+      "locked" : false,
+      "display" : "buttons",
+      "choices" : [ [ "none", "none" ], [ "square", "square" ], [ "rounded", "rounded" ], [ "circle", "circle" ] ],
+      "multiple" : false,
+      "reordering_enabled" : true,
+      "preset" : "social_icon_background_shape",
+      "type" : "choice",
+      "display_width" : null,
+      "default" : "none"
+    }, {
+      "id" : "styles.group_background.color",
+      "name" : "color",
+      "label" : "Color",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "styles.group_background.shape",
+        "controlling_value_regex" : "none",
+        "property" : null,
+        "operator" : "NOT_EQUAL",
+        "access" : null,
+        "hidden_subfields" : {
+          "opacity" : true
+        }
+      },
+      "type" : "color",
+      "display_width" : null,
+      "default" : {
+        "color" : "#EEEEEE"
+      }
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "display_width" : null
+  }, {
+    "id" : "styles.group_alignment",
+    "name" : "group_alignment",
+    "label" : "Layout",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.group_alignment.alignment",
+      "name" : "alignment",
+      "label" : "Alignment",
+      "required" : false,
+      "locked" : false,
+      "alignment_direction" : "HORIZONTAL",
+      "type" : "alignment",
+      "display_width" : null,
+      "default" : {
+        "horizontal_align" : "CENTER"
+      }
+    }, {
+      "id" : "styles.group_alignment.spacing",
+      "name" : "spacing",
+      "label" : "Spacing",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : null,
+        "controlling_value_regex" : null,
+        "property" : null,
+        "operator" : null,
+        "access" : null,
+        "hidden_subfields" : {
+          "padding" : true
+        }
+      },
+      "limits" : {
+        "padding" : null,
+        "margin" : {
+          "top" : {
+            "max" : null,
+            "min" : 0,
+            "units" : [ "px" ]
+          },
+          "bottom" : {
+            "max" : null,
+            "min" : 0,
+            "units" : [ "px" ]
+          },
+          "left" : null,
+          "right" : null
+        }
+      },
+      "type" : "spacing",
+      "display_width" : null,
+      "default" : { }
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "display_width" : null
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null
+} ]

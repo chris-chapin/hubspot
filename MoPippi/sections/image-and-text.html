@@ -1,0 +1,48 @@
+<!--
+  templateType: section
+  label: Image and Text
+  isAvailableForNewContent: true
+  screenshotPath: ../images/section-previews/image-and-text-preview.png
+  description: "Left aligned image with rich text to the right."
+-->
+{% dnd_section
+  max_width={{ context.max_width or 700 }},
+  padding={
+    "default": {
+      "top": 140,
+      "right": 20,
+      "bottom": 160,
+      "left": 20
+    },
+    "mobile": {
+      "top": 80,
+      "right": 20,
+      "bottom": 80,
+      "left": 20
+    }
+  }
+%}
+  {% dnd_column offset=0, width=4 %}
+    {% dnd_row %}
+      {% dnd_module
+        path="@hubspot/image",
+        img={
+          "src": "https://example.com/image.jpg",
+          "alt": "My image",
+          "width": 1200,
+          "height": 600
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+  {% dnd_column offset=4, width=8 %}
+    {% dnd_row %}
+      {% dnd_module
+        path="@hubspot/rich_text",
+        html={{ context.content or '<div style="text-align: center"><h2>Provide an excerpt here</h2><p>Use text and images to tell your company’s story. Explain what makes your product or service extraordinary.</p></div>' }}
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

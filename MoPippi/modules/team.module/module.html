@@ -1,0 +1,77 @@
+{% if module.section_title or module.section_subtitle %}
+<div class="team-section__header">
+  {% if module.section_title %}
+    <h2 class="team-section__title">{{ module.section_title }}</h2>
+  {% endif %}
+  {% if module.section_subtitle %}
+    <p class="team-section__subtitle">{{ module.section_subtitle }}</p>
+  {% endif %}
+</div>
+{% endif %}
+
+<section class="team-section">
+  <div class="team-section__grid">
+    {% for member in module.team_members %}
+      {# ---- CARD MODULE ---- #}
+      <article class="card card--team">
+
+        {# Card: Image #}
+        <div class="card__media">
+          {% if member.photo and member.photo.src %}
+            <img
+              class="card__image"
+              srcset="{{ resize_image_url(member.photo.src, 318)}} 318w,
+                      {{ resize_image_url(member.photo.src, 340)}} 340w,
+                      {{ resize_image_url(member.photo.src, 358)}} 358w,
+                      {{ resize_image_url(member.photo.src, 362)}} 362w"
+              sizes="(max-width: 374px) 340px,
+                     (max-width: 767px) 358px,
+                     (max-width: 1023px) 318px,
+                     362px"
+              src="{{ member.photo.src }}"
+              alt="{{ member.photo.alt }}"
+              width="{{ member.photo.width }}"
+              height="{{ member.photo.height }}"
+              {{ loadingAttr }}
+            />
+          {% else %}
+            <div class="card__image-placeholder">
+              <span>{{ member.full_name|truncate(2, True, '') }}</span>
+            </div>
+          {% endif %}
+        </div>
+
+        {# Card: Body #}
+        <div class="card__body">
+          <div class="card__meta">
+            {% if member.full_name %}
+              <h3 class="card__name">{{ member.full_name }}</h3>
+            {% endif %}
+            {% if member.job_title %}
+              <p class="card__role">{{ member.job_title }}</p>
+            {% endif %}
+          </div>
+
+          {% if member.bio %}
+            <p class="card__bio">{{ member.bio }}</p>
+          {% endif %}
+
+        </div>
+        {# ---- END CARD MODULE ---- #}
+
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  
+  .card--team {
+    {{ module.style.card.border_field.css }}
+  }
+  
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
